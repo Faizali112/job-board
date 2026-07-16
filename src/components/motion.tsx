@@ -68,6 +68,8 @@ export function CountUp({ value, suffix = "" }: { value: number; suffix?: string
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Reduced motion: skip the animation and show the final value once
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDisplay(value);
       return;
     }

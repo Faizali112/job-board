@@ -58,7 +58,9 @@ export function JobsProvider({ children }: { children: ReactNode }) {
   const [applications, setApplications] = useState<Application[]>([]);
 
   useEffect(() => {
-    // Personal prefs (bookmarks, own applications) stay on-device
+    // One-time hydration read: personal prefs live in localStorage,
+    // which only exists on the client.
+    /* eslint-disable react-hooks/set-state-in-effect */
     setSavedIds(readJSON<string[]>(SAVED_KEY, []));
     setApplications(readJSON<Application[]>(APPLIED_KEY, []));
 
@@ -67,6 +69,7 @@ export function JobsProvider({ children }: { children: ReactNode }) {
       setHydrated(true);
       return;
     }
+    /* eslint-enable react-hooks/set-state-in-effect */
 
     let cancelled = false;
     supabase

@@ -74,7 +74,10 @@ export function CommandPalette() {
     };
   }, [open]);
 
-  useEffect(() => setActive(0), [query]);
+  const onQueryChange = (value: string) => {
+    setQuery(value);
+    setActive(0); // reset selection whenever the query changes
+  };
 
   const go = (id: string) => {
     close();
@@ -117,7 +120,7 @@ export function CommandPalette() {
           <input
             ref={inputRef}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => onQueryChange(e.target.value)}
             onKeyDown={onInputKey}
             placeholder="Search jobs, companies, skills…"
             aria-label="Search jobs"
