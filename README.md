@@ -1,85 +1,102 @@
-# HireBase — Modern Job Board
+<div align="center">
 
-A fully functional, polished job board built with **Next.js 16 (App Router)**, **TypeScript** and **Tailwind CSS v4**, deployed to **Vercel** through a **GitHub Actions CI/CD pipeline**.
+# 💼 HireBase
 
-**Live demo:** _add your Vercel URL here_
-**Documentation:** [DOCUMENTATION.md](./DOCUMENTATION.md)
+**A modern job board that learns what you like.**
+
+Search curated tech roles · save & apply in minutes · post jobs instantly
+
+[![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci-cd.yml)
+[![Next.js](https://img.shields.io/badge/Next.js_16-black?logo=nextdotjs)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com)
+[![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-black?logo=vercel)](https://vercel.com)
+
+**[🌐 Live Demo](#)** · **[📚 Full Documentation](./DOCUMENTATION.md)** · **[⚡ Quick Start](#-quick-start)**
+
+</div>
 
 ---
 
-## Highlights
+## ✨ What makes it different
 
-- 🔍 **Instant search** across title, company, skills and description, with live relevance ranking
-- 🎛️ **Faceted filters** — job type, workplace (remote/hybrid/on-site), experience level and a minimum-salary slider, each with live result counts
-- 📄 **Rich job detail pages** — responsibilities, requirements, benefits, key facts grid, share button and similar-job recommendations
-- 📝 **Apply flow** — validated application form (name, email, phone, resume share-link, cover letter) with success state and per-job "Applied" status; applications land in Supabase
-- 🗄️ **Supabase backend** — jobs and applications live in Postgres with RLS (public read/insert for jobs, insert-only for applications)
-- 🔖 **Saved jobs** — one-tap bookmarking, persisted in the browser, with a live count badge in the navbar
-- ➕ **Post a job** — full posting form with validation; new listings appear on the board immediately
-- 🎯 **Personal match scores** — save or apply to jobs and every card grows an animated match ring, computed client-side from your skill/level/workplace/salary preferences
-- 🎬 **Animated page transitions** — View Transitions API: pages fade/rise between routes, company logos morph from card to detail page
-- ⌨️ **Command palette** — Ctrl/⌘+K fuzzy search from anywhere, full keyboard navigation
-- 🎉 **Confetti** on successful application (dependency-free canvas animation)
-- ✨ **Playful micro-interactions** — typewriter hero, count-up stats, cursor-spotlight cards with 3D tilt, trending skill chips, staggered entrances, skeleton loaders, toasts
-- 🌗 **Dark mode** — system-aware with manual toggle, no flash on load
-- 📱 **Fully responsive** — bottom-sheet filters and hamburger menu on mobile
-- ♿ **Accessible** — semantic landmarks, ARIA labels, keyboard-friendly dialogs, `prefers-reduced-motion` support
+| | |
+|---|---|
+| 🎯 **Match scores** | Save or apply to a job — every card grows an animated ring showing how well other roles fit *you*. Computed client-side from your skills, level, workplace and salary preferences. |
+| ⌨️ **Command palette** | `Ctrl K` anywhere. Fuzzy search across titles, companies, skills. Full keyboard navigation. |
+| 🎬 **Living UI** | Logos morph between pages (View Transitions API), cards tilt and glow under your cursor, confetti when you apply, an ambient particle field follows your mouse. |
+| 🗄️ **Real backend** | Jobs and applications live in Supabase Postgres behind Row Level Security. Applications are insert-only to the public — personal data can't be read through the API. |
+| 📎 **No file storage** | Resumes travel as share links (Google Drive / Dropbox). Zero storage cost, zero upload complexity. |
 
-## Tech stack
+## 🧭 Feature map
 
-| Layer      | Choice                          |
-| ---------- | ------------------------------- |
-| Framework  | Next.js 16 (App Router)         |
-| Language   | TypeScript (strict)             |
-| Styling    | Tailwind CSS v4                 |
-| Icons      | lucide-react                    |
-| State      | React Context + Supabase (localStorage fallback) |
-| Database   | Supabase (Postgres + RLS)       |
-| CI/CD      | GitHub Actions → Vercel         |
+```
+Browse    →  instant search · relevance ranking · filter chips with live counts
+              salary slider · sort · removable active-filter chips
+Job page  →  facts grid · responsibilities / requirements / benefits
+              share button · similar jobs · logo morph transition
+Apply     →  validated form · resume share-link · confetti · tracked in Supabase
+Save      →  one-tap bookmark · navbar badge · saved page
+Post      →  two-section form · publishes to Postgres · live for everyone
+Extras    →  dark mode (no flash) · fully responsive · a11y + reduced motion
+```
 
-## Getting started
+## ⚡ Quick start
 
 ```bash
+git clone <this-repo> && cd job-board
 npm install
-npm run dev        # http://localhost:3000
+cp .env.example .env.local   # add your Supabase URL + publishable key
+npm run dev                  # → http://localhost:3000
 ```
 
-Other scripts:
+<details>
+<summary><b>🗄️ Database setup (2 minutes)</b></summary>
 
-```bash
-npm run build      # production build
-npm run start      # serve the production build
-npm run lint       # ESLint
-npx tsc --noEmit   # typecheck
+1. Create a free project at [database.new](https://database.new)
+2. **SQL Editor** → run [`supabase/schema.sql`](./supabase/schema.sql) — tables + RLS
+3. **SQL Editor** → run [`supabase/seed.sql`](./supabase/seed.sql) — 24 demo jobs
+4. **Project Settings → API** → copy URL + publishable key into `.env.local`
+
+Applications land in **Table Editor → applications** with candidate details and resume links.
+
+</details>
+
+<details>
+<summary><b>🚀 Deployment (CI/CD)</b></summary>
+
+Every push to `main` runs [`.github/workflows/ci-cd.yml`](./.github/workflows/ci-cd.yml):
+
+```
+push → lint → typecheck → build → deploy (Vercel)
+ PR  → lint → typecheck → build → preview deploy
 ```
 
-## Deployment (CI/CD)
+Required GitHub secrets: `VERCEL_TOKEN` · `VERCEL_ORG_ID` · `VERCEL_PROJECT_ID`
+Required Vercel env vars: `NEXT_PUBLIC_SUPABASE_URL` · `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 
-Every push to `main` runs the pipeline in [`.github/workflows/ci-cd.yml`](./.github/workflows/ci-cd.yml):
+</details>
 
-1. **Quality gate** — install, ESLint, TypeScript check, production build
-2. **Deploy** — Vercel CLI pulls project settings, builds, and deploys
-   - Pull requests get a **preview URL**
-   - Pushes to `main` go to **production**
+## 🛠️ Stack
 
-Setup requires three repository secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`. Full instructions in [DOCUMENTATION.md](./DOCUMENTATION.md#cicd-pipeline).
+**Next.js 16** (App Router, View Transitions) · **TypeScript** strict · **Tailwind CSS v4** · **Supabase** (Postgres + RLS) · **GitHub Actions → Vercel** · zero animation libraries — every effect is hand-rolled CSS/canvas
 
-## Project structure
+## 📁 Structure
 
 ```
 src/
-├── app/                    # Routes (App Router)
-│   ├── page.tsx            # Home: hero + search + filters + listings
-│   ├── jobs/[id]/          # Job detail (static params + client lookup)
-│   ├── saved/              # Bookmarked jobs
-│   ├── applications/       # Submitted applications tracker
-│   ├── post-job/           # Job posting form
-│   └── layout.tsx          # Root layout, theme init, providers
-├── components/             # UI components (Navbar, JobCard, ApplyModal…)
-└── lib/                    # Types, seed data, store (Context), utils
+├─ app/            routes — home, jobs/[id], saved, applications, post-job
+├─ components/     JobCard · FilterPanel · CommandPalette · ApplyModal · …
+└─ lib/            store (Context + Supabase) · match engine · types · utils
+supabase/          schema.sql (tables + RLS) · seed.sql (demo data)
+.github/workflows/ ci-cd.yml
 ```
 
-## Notes
+---
 
-- Jobs live in Supabase Postgres — add or edit them in the Table Editor and they appear on the site. Applications (with resume share-links) land in the `applications` table; see [DOCUMENTATION.md](./DOCUMENTATION.md#supabase-setup) for setup.
-- Built as part of a hiring assessment using AI-assisted development (Claude Code).
+<div align="center">
+
+Built with **AI-assisted development** (Claude Code) · [Full feature documentation →](./DOCUMENTATION.md)
+
+</div>
