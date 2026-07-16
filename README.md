@@ -13,7 +13,7 @@ Search curated tech roles · save & apply in minutes · post jobs instantly
 [![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com)
 [![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-black?logo=vercel)](https://vercel.com)
 
-**[🌐 Live Demo](#)** · **[📚 Full Documentation](./DOCUMENTATION.md)** · **[⚡ Quick Start](#-quick-start)**
+**[🌐 Live Demo](https://hirebase-self.vercel.app/)** · **[📚 Full Documentation](./DOCUMENTATION.md)** · **[⚡ Quick Start](#-quick-start)**
 
 </div>
 
