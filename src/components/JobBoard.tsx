@@ -94,7 +94,7 @@ function FilterChip({ label, onRemove }: { label: string; onRemove: () => void }
 }
 
 export function JobBoard() {
-  const { jobs, hydrated } = useJobs();
+  const { jobs, hydrated, hasApplied } = useJobs();
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
@@ -108,11 +108,17 @@ export function JobBoard() {
     return () => window.removeEventListener("hirebase:search", onSearch);
   }, []);
 
-  const filtered = useMemo(() => applyFilters(jobs, filters), [jobs, filters]);
+  // Hide jobs the user has already applied to — they live on /applications instead
+  const unapplied = useMemo(
+    () => (hydrated ? jobs.filter((j) => !hasApplied(j.id)) : jobs),
+    [jobs, hydrated, hasApplied],
+  );
+
+  const filtered = useMemo(() => applyFilters(unapplied, filters), [unapplied, filters]);
 
   // Facet counts reflect the current search text so numbers stay honest
   const counts = useMemo(() => {
-    const base = applyFilters(jobs, { ...DEFAULT_FILTERS, query: filters.query, location: filters.location });
+    const base = applyFilters(unapplied, { ...DEFAULT_FILTERS, query: filters.query, location: filters.location });
     const tally = (key: (j: Job) => string) =>
       base.reduce<Record<string, number>>((acc, j) => {
         acc[key(j)] = (acc[key(j)] ?? 0) + 1;
@@ -123,7 +129,7 @@ export function JobBoard() {
       workplaces: tally((j) => j.workplace),
       experiences: tally((j) => j.experience),
     };
-  }, [jobs, filters.query, filters.location]);
+  }, [unapplied, filters.query, filters.location]);
 
   const activeFilterCount =
     filters.types.length +
